@@ -63,7 +63,7 @@ const WARDS={
  apotheek:{site:'pz',name:'Apotheek',label:'Apotheek',afd:'equip',verzamel:PZ_VERZAMEL,shelter:1,bluspoging:1,olie:1,
   equip:[EQUIP_STD[1],EQUIP_STD[3],EQUIP_STD[6]],alerts:[],
   plans:[{l:'01',img:'img/apotheek-plan01.webp'}]},
- arbeidscentrum:{site:'pz',name:'Arbeidscentrum (ABC)',label:'Arbeidscentrum (ABC)',afd:'equip',verzamel:PZ_VERZAMEL,shelter:1,bluspoging:1,olie:1,
+ arbeidscentrum:{site:'pz',name:'Arbeidscentrum (ABC)',label:'Arbeidscentrum (ABC)',afd:'equip',verzamel:PZ_VERZAMEL,shelter:0,bluspoging:1,olie:1,
   meld:'Melding via de handbrandmelder. Het kan zijn dat de rook al gedetecteerd werd door de rookdetector.',
   equip:['<b>Branddeken:</b> in de keuken.','<b>Schuimblusser 50L:</b> een grote schuimblusser in de loods.','<b>Bio-schuimblussers:</b> in beide loodsen. Te herkennen aan het groene handvat.','<b>Brandhaspels:</b> er is <b>geen brandhaspel</b> in de loods.','<b>Brandcentrale:</b> die van <b>Algemene psychiatrie 1</b>. Daar komen de meldingen van AP1, AP2 en het ABC binnen.','<b>Handbrandmelders:</b> in beide loodsen.','<b>Rookmelders:</b> in de kantoorruimtes en de crea, <b>niet in de loods zelf</b>.'],
   alerts:['Het ABC heeft <b>geen DECT-toestellen</b>, wel een <b>sirene</b>. Gaan de sirenes af, <b>evacueer dan onmiddellijk</b>.','In het arbeidscentrum zijn <b>geen branddeuren</b>. Is de brand te groot, sluit dan meteen de deur van het lokaal of de loods als dat nog kan.','<b>Tijdens de dag altijd de plank van de deur halen!</b>','De <b>brandcentrale</b> van het ABC staat op <b>Algemene psychiatrie 1</b>. AP1 krijgt de meldingen van het ABC binnen. Het ABC, AP1 en AP2 staan in <b>nauw contact</b> met elkaar.'],
