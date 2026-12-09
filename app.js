@@ -1060,7 +1060,7 @@ function heroHTML(){const pz=state.screen!=='home',hu=state.screen==='hestiahuis
 </div></div>
 <div style="padding:0 16px"><div class="hnums"><div data-tel="112"><small>${h.fire}</small><b>112</b></div><div data-tel="+3216807999"><small>${h.intern}</small><b>999</b></div></div></div>`}
 const pzName=()=>LANG!=='nl'?UI[LANG].hospital:SITES[0].name;
-const langPick=()=>`<div class="hlang" role="group" aria-label="Taal / Langue / Language"><small>Taal · Langue · Language</small><div>${['nl','fr','en'].map(l=>`<button data-lang="${l}" aria-pressed="${l===LANG}">${LANG_NAMES[l]}</button>`).join('')}</div></div>`;
+const langPick=()=>`<div class="hlang" role="group" aria-label="Taal / Langue / Language"><small>Taal · Langue · Language</small><div>${['nl','fr','en'].map(l=>`<button data-lang="${l}" aria-pressed="${l===LANG}">${LANG_NAMES[l]}</button>`).join('')}</div><p class="hcopy">© 2026 Johan Wyns · Alexianen Zorggroep Tienen</p></div>`;
 function homeHTML(){const h=HT();
   if(state.screen!=='home'){const sid=state.screen,hu=sid==='hestiahuis',ws=Object.entries(WARDS).filter(([k,w])=>w.site===sid).sort((a,b)=>a[1].name.localeCompare(b[1].name,'nl'));return `
 <h2 class="home-h">${hu?h.pickHouse:h.pickWard}</h2>
