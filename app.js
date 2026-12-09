@@ -1074,7 +1074,7 @@ function render(){
   document.body.classList.toggle('homebody',!!state.screen);
   document.getElementById('hero').innerHTML=state.screen?heroHTML():'';
   if(state.screen){if(state.edit)cancelEditSilently();document.documentElement.lang=LANG;main.innerHTML=homeHTML();
-    if(location.hash!=='#'+state.screen)history.replaceState(null,'','#'+state.screen);
+    pushNav();
     document.getElementById('whereSite').textContent='Opleiding brandveiligheid';document.getElementById('whereWard').textContent=state.screen==='home'?'Kies je site':state.screen==='pz'?'Kies je afdeling':'Kies je huis';return}
   document.getElementById('whereSite').textContent=W().siteLevel?(lang()!=='nl'?T().allDepts:'Alle afdelingen'):lang()!=='nl'?sName(W().site):siteName();
   if(!tabs().some(t=>t[0]===state.tab))state.tab='brand';
@@ -1089,8 +1089,15 @@ function render(){
   const tb=document.getElementById('tabbar');tb.innerHTML=navHTML();tb.style.gridTemplateColumns=`repeat(${tabs().length},1fr)`;
   document.body.classList.toggle('editmode',state.edit);
   document.getElementById('side').innerHTML=navHTML()+(state.edit?`<div class="legend"><b>Waar geldt een tekst?</b><div>${sc('all')}</div><div>${sc('site')}</div>${W().siteLevel?'':`<div>${sc('ward')}</div>`}</div>`:'');
+  pushNav();
 }
-function go(t){state.tab=t;history.replaceState(null,'','#'+t);render();window.scrollTo({top:0})}
+function go(t){state.tab=t;render();window.scrollTo({top:0})}
+// Terugknop (Johan, 9/12/2026): elke pagina krijgt een eigen stap in de geschiedenis, zodat 'terug' één pagina teruggaat in plaats van de app te sluiten.
+let NAVPOP=false;const navSnap=()=>({s:state.screen,t:state.tab,w:WID});
+function pushNav(){if(NAVPOP)return;const c=history.state,n=navSnap();if(c&&c.s===n.s&&c.t===n.t&&c.w===n.w)return;
+  const h='#'+(n.s||n.t);if(!c)history.replaceState(n,'',h);else history.pushState(n,'',h)}
+addEventListener('popstate',e=>{const s=e.state;if(!s)return;if(state.edit&&!s.s)return history.pushState(navSnap(),'','#'+state.tab);
+  NAVPOP=true;try{state.screen=s.s;state.tab=s.t||'brand';if(s.w&&WARDS[s.w]&&s.w!==WID){WID=s.w;store.set('ward',WID);state.round=store.get(qkey(),null)}render()}finally{NAVPOP=false}window.scrollTo({top:0})});
 // Back to the start screen when the app comes back after a while in the background.
 let hiddenAt=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){hiddenAt=Date.now();return}
   if(hiddenAt&&Date.now()-hiddenAt>10*60e3&&!state.edit&&!state.screen){state.screen='home';render();window.scrollTo({top:0})}});
