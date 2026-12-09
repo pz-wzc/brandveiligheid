@@ -279,6 +279,8 @@ const SITES=[
   {id:'passionisten',name:'WZC Passionisten'},
   {id:'nazareth',name:'WZC Huize Nazareth'},
   {id:'psc',name:'PSC Leuven'},
+  // Burenberg Leuven (Johan, 9/12/2026): tegel al zichtbaar, opleiding volgt later.
+  {id:'burenberg',name:'Burenberg Leuven',later:true,icon:'psc',k:'k7'},
 ];
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let WID=store.get('ward','jeugd');if(!WARDS[WID])WID='jeugd';
@@ -1068,6 +1070,7 @@ ${hu?(HOUSES.map(x=>x.w?`<button class="wpick info" data-ward="${x.w}" ${x.w===W
 <h2 class="home-h">${h.where}</h2>
 <div class="tiles">${SITES.map((s,i)=>{const k=s.k||'k'+(SITES.filter(x=>!x.k).indexOf(s)+1),ic=`<i aria-hidden="true">${HICON[s.icon||(s.id==='pz'?'pz':s.id==='psc'?'psc':'wzc')]}</i>`;return s.more
   ?`<button class="tile wide ${k}" data-home="${s.id}" ${W().site===s.id&&store.get('plek',null)?'aria-current="true"':''}>${ic}<span><b>${sName(s.id)}</b><small>${s.id==='pz'?h.pzSub:h.hSub}</small></span></button>`
+  :s.later?`<button class="tile wide ${k}" disabled>${ic}<span><b>${s.name}</b><small>${h.trainLater}</small></span></button>`
   :`<button class="tile ${k}" data-ward="${s.id}" ${WID===s.id?'aria-current="true"':''}>${ic}<span><b>${s.name}</b><small>${h.siteSub}</small></span></button>`}).join('')}</div>${langPick()}`}
 function render(){
   const main=document.getElementById('main');
